@@ -29,15 +29,18 @@
 
 ### 在 DSHM 平板应用的插件市场安装
 
-DSHM 的插件市场是内置的 dshmarket。本插件是通用 DSH 插件（不依赖 DSHM 壳层），可以正常安装；推荐使用 **GitHub 源** 或 **自定义目录**。
+DSHM 的「插件」页有三个标签：**我的**、**插件市场**、**发现**。其中：
 
-**方式 A：自定义目录（立即生效，不需要等公共目录审核）**
+- **插件市场**是内置的 **dshmarket**（DSHM 平板的安装通道，走端侧安装队列）——**推荐在这里安装**。
+- **发现**是 DSH 官方的 Discover 页面，它的 **「索引源」只接受格式 1 的插件市场索引（`format: 1`）**，和 dshmarket 的「插件目录」不是同一种文件。把 `dshmarket-catalog.json` 加进「发现 → 索引源」会报 `$: format must be 1`；那是加错了位置/文件。
+
+**方式 A（推荐）：在「插件市场」= dshmarket 里添加自定义目录**
 
 > 自定义目录需要 dshmarket ≥ 1.78.0（DSHM 1.2.2 是较新的版本，通常已满足；若市场里没有「插件目录」设置，请先在市场里更新 dshmarket）。
 
-1. 打开 DSHM → **插件** → **插件市场**（dshmarket）。
-2. 进入市场的 **设置 → 高级 → 插件目录（Plugin catalogs）→ 添加目录**。
-3. 填入本仓库的目录文件地址（三选一，优先用 Raw；不可达时换 jsDelivr）：
+1. 打开 DSHM → **插件** → 点顶部的 **插件市场** 标签（dshmarket 自己的页面，**不是**顶部的「发现」标签）。
+2. 在插件市场内打开 **设置 → 高级 → 插件目录（Plugin catalogs）→ 添加目录**。
+3. 填入本仓库的 **dshmarket 目录**地址（三选一，优先 Raw；不可达时换 jsDelivr）：
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
@@ -45,19 +48,31 @@ DSHM 的插件市场是内置的 dshmarket。本插件是通用 DSH 插件（不
    https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
    ```
 
-4. 保存后回到 **发现**，搜索 **DeepSeek 对话**（或 `dsh-deepseek-viewer`），点安装，按提示重启 DSHM。目录来源会显示为「DeepSeek 对话」。
+4. 保存后，在插件市场自己的搜索/发现区（不是顶部的「发现」标签）搜索 **DeepSeek 对话**（或 `dsh-deepseek-viewer`），点安装，按提示重启 DSHM。目录来源会显示为「DeepSeek 对话」。
 
-**方式 B：公共目录（收录后）**
+**方式 B：就想用顶部「发现 → 索引源」时，用格式 1 索引**
+
+保留你截图里的界面也可以：先删掉「索引源」里那两条 `dshmarket-catalog.json`，改加本仓库的 **DSH 格式 1 索引**：
+
+```text
+https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+```
+
+`index.json` 已通过 DSH `0.3.0-rc.4` 的 `parseMarketIndex` 校验（`format: 1`、`dsh-deepseek-viewer@1.0.0`、git commit 固定）。保存后「发现」里应能看到 **DeepSeek 对话** 卡片。注意：官方「发现」的安装走 DSH 自身的插件管理器；在 DSHM 平板端若安装阶段报错，请改用方式 A（DSHM 平板支持的安装通道是 dshmarket 的端侧安装队列）。
+
+**方式 C：公共目录（收录后）**
 
 本仓库已向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提交收录（[PR #28492](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28492)）；合并后可直接在 DSHM 的插件市场公共目录搜索 **DeepSeek 对话**，无需自定义目录。该目录的收录规则要求仓库创建满 24 小时，因此新仓库的收录 PR 会等这个条件自动满足后再合并（合并前请使用方式 A）。
 
-**方式 C：在 DSHM 的插件安装入口粘贴 GitHub 源**
+**方式 D：在 DSHM 的插件安装入口粘贴 GitHub 源**
 
 ```text
 github:JINLUOSHIJIN/dsh-deepseek-viewer
 ```
 
-**方式 D：下载 Release 压缩包手动安装**
+**方式 E：下载 Release 压缩包手动安装**
 
 从 [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases) 下载 `dsh-deepseek-viewer-1.0.0.tgz`，在 DSH / DSHM 的插件安装入口选择本地包，或：
 
