@@ -94,4 +94,6 @@ test('config never allows pageSize=1, which the live fetch_page rejects', () => 
   assert.equal(resolveConfig({ pageSize: 0 }).pageSize, 2)
   assert.equal(resolveConfig({ pageSize: 500 }).pageSize, 100)
   assert.equal(resolveConfig({}).pageSize, 100)
+  assert.equal(resolveConfig({}).allowAnonymous, true)
+  assert.equal(resolveConfig({ allowAnonymous: false }).allowAnonymous, false)
 })
