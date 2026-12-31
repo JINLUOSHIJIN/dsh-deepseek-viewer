@@ -29,15 +29,18 @@ Requires DSH `0.3.0-rc.4` (`engines.dsh: ^0.3.0-rc.4`). Pure ESM, no third-party
 
 ### In the DSHM tablet app's plugin market
 
-DSHM's plugin market is the bundled dshmarket. This is a general DSH plugin (it does not depend on the DSHM shell). Use the GitHub source or a custom catalog:
+DSHM's **Plugins** page has three tabs: **My plugins**, **Plugin market**, and **Discover**.
 
-**Option A — custom catalog (available immediately, no public review wait)**
+- **Plugin market** is the bundled **dshmarket** — the tablet's install channel (it uses DSHM's in-process install queue). **Use this one.**
+- **Discover** is DSH's official Discover page. Its **Index sources** dialog only accepts a **format-1 plugin market index (`format: 1`)**, which is not the same document as dshmarket's plugin catalog. Putting `dshmarket-catalog.json` under **Discover → Index sources** gives `$: format must be 1`; that is the wrong place/file.
 
-> Custom catalogs require dshmarket ≥ 1.78.0 (DSHM 1.2.2 is recent and normally satisfies this; if your market has no "Plugin catalogs" setting, update dshmarket in the market first).
+**Option A (recommended) — add a custom catalog inside dshmarket**
 
-1. Open DSHM → **Plugins** → **Plugin market** (dshmarket).
-2. Go to **Settings → Advanced → Plugin catalogs → Add catalog**.
-3. Enter this repository's catalog URL (Raw first, jsDelivr as fallback):
+> Custom catalogs require dshmarket ≥ 1.78.0 (DSHM 1.2.2 is recent and normally satisfies this; if there is no "Plugin catalogs" setting, update dshmarket in the market first).
+
+1. Open DSHM → **Plugins** → tap the **Plugin market** tab (the dshmarket page — **not** the **Discover** tab).
+2. Inside the market open **Settings → Advanced → Plugin catalogs → Add catalog**.
+3. Enter this repository's **dshmarket catalog** URL (Raw first, jsDelivr as fallback):
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
@@ -45,19 +48,31 @@ DSHM's plugin market is the bundled dshmarket. This is a general DSH plugin (it 
    https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
    ```
 
-4. Save, return to **Discover**, search for **DeepSeek 对话** (or `dsh-deepseek-viewer`), install, and restart DSHM when prompted. The source label is "DeepSeek 对话".
+4. Save, then use the market's own search/discover area (not the top **Discover** tab), search for **DeepSeek 对话** (or `dsh-deepseek-viewer`), install, and restart DSHM when prompted. The source label is "DeepSeek 对话".
 
-**Option B — public catalog (after listing)**
+**Option B — if you want to use the top Discover → Index sources dialog**
+
+Remove the two `dshmarket-catalog.json` entries from **Index sources**, then add this repository's **DSH format-1 index**:
+
+```text
+https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+```
+
+`index.json` passes DSH `0.3.0-rc.4`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.0.0`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
+
+**Option C — public catalog (after listing)**
 
 This repository is submitted to [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) ([PR #28492](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28492)), which feeds DSHM's public catalog. Once listed, search **DeepSeek 对话** directly with no custom catalog needed. That catalog requires repositories to be at least 24 hours old, so a fresh repository's listing PR clears the age gate automatically after that; use Option A until it is merged.
 
-**Option C — paste a GitHub spec** in DSHM's plugin install entry:
+**Option D — paste a GitHub spec** in DSHM's plugin install entry:
 
 ```text
 github:JINLUOSHIJIN/dsh-deepseek-viewer
 ```
 
-**Option D — manual tarball** from [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases):
+**Option E — manual tarball** from [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases):
 
 ```bash
 dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.0.tgz
