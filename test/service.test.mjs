@@ -136,16 +136,23 @@ test('service, routes and tools work end to end against a realistic mock DeepSee
     }
     const post = (path, body, headers) => request(path, body, headers)
 
-    // 1. No token: status is honest and list gives an actionable error.
+    // 1. No token, anonymous mode on by default: status is honest, the public
+    // attempt carries no Authorization header, and a login-required upstream
+    // still gives an actionable error.
     let status = await request('/__deepseek-viewer/status')
     assert.equal(status.status, 200)
-    assert.equal(status.json.connected, false)
+    assert.equal(status.json.connected, true)
+    assert.equal(status.json.anonymous, true)
+    assert.equal(status.json.token.configured, false)
+    assert.equal(status.json.config.allowAnonymous, true)
+    assert.equal(status.json.login.requiresToken, false)
     assert.equal(status.json.readOnly, true)
     assert.equal(status.json.preferences.briefPoints, 6)
     const noToken = await post('/__deepseek-viewer/list', {})
-    assert.equal(noToken.status, 409)
-    assert.equal(noToken.json.error.code, 'NOT_CONFIGURED')
+    assert.equal(noToken.status, 401)
+    assert.equal(noToken.json.error.code, 'TOKEN_INVALID')
     assert.match(noToken.json.error.message, /DeepSeek 对话/)
+    assert.equal(apiCalls.some((call) => call.url.startsWith('/api/v0/chat_session/fetch_page') && call.auth === undefined), true)
 
     // 2. Invalid tokens are rejected before anything is stored.
     const invalid = await post('/__deepseek-viewer/token', { token: 'wrong-token-abcdefghijklmnop' })
@@ -258,14 +265,17 @@ test('service, routes and tools work end to end against a realistic mock DeepSee
     const searchText = await byName.get('deepseek_viewer_search').execute({ query: '备份', maxScan: 3 }, {})
     assert.match(searchText, /全文搜索「备份」/)
 
-    // 11. Clearing the token removes access and the cache.
+    // 11. Clearing the token removes access and the cache; the tokenless state
+    // falls back to anonymous mode (so the login-required upstream rejects it).
     const cleared = await post('/__deepseek-viewer/token/clear', {})
     assert.equal(cleared.status, 200)
-    assert.equal(cleared.json.status.connected, false)
+    assert.equal(cleared.json.status.connected, true)
+    assert.equal(cleared.json.status.anonymous, true)
+    assert.equal(cleared.json.status.token.configured, false)
     assert.equal(creds.has(REF), false)
     const afterClear = await post('/__deepseek-viewer/list', {})
-    assert.equal(afterClear.status, 409)
-    assert.equal(afterClear.json.error.code, 'NOT_CONFIGURED')
+    assert.equal(afterClear.status, 401)
+    assert.equal(afterClear.json.error.code, 'TOKEN_INVALID')
   } finally {
     await new Promise((resolve) => app.close(resolve))
     await new Promise((resolve) => api.close(resolve))
