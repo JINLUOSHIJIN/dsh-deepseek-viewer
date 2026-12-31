@@ -44,9 +44,11 @@ DSHM's **Plugins** page has three tabs: **My plugins**, **Plugin market**, and *
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
-   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
-   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
+   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
+   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
    ```
+
+   > **Cache note**: `raw.githubusercontent.com` is authoritative and current; jsDelivr / Gcore `@main` URLs are CDN-cached and may briefly serve an older version after a release (e.g. still 1.0.0 with the old engine range). For this version use Raw, or the version-pinned `@v1.0.1` mirrors above (verified to return 1.0.1).
 
 4. Save, then use the market's own search/discover area (not the top **Discover** tab), search for **DeepSeek 对话** (or `dsh-deepseek-viewer`), install, and restart DSHM when prompted. The source label is "DeepSeek 对话".
 
@@ -56,9 +58,11 @@ Remove the two `dshmarket-catalog.json` entries from **Index sources**, then add
 
 ```text
 https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
-https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
-https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
 ```
+
+> Again prefer Raw; `@main` mirrors may lag briefly after a release, while `@v1.0.1` was verified to return 1.0.1 (`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`).
 
 `index.json` passes DSH `0.3.0-rc.4` and `0.4.0-rc.1`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.0.1`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
 
