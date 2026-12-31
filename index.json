@@ -54,15 +54,15 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1798691899,
+          "version": "1.0.1",
+          "publishTimestamp": 1798694700,
           "source": {
             "type": "git",
             "url": "https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer",
-            "commit": "3ead414abbfc4fbb05caf6c5f437f49a5c1976e9"
+            "commit": "08d4a5d801698f4e0833db80f177e1ddcfebb123"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.4"
+            "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
           }
         }
       ]
