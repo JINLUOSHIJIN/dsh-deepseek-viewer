@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-31
+
+- Added DSH 0.4.0-rc.1 support: `engines.dsh` is now `^0.3.0-rc.4 || ^0.4.0-rc.1` (DSH 0.3.0-rc.4 and 0.4.0-rc.1 are both supported).
+- Verified the runtime against an isolated DSH 0.4.0-rc.1 installation with the local mock API: the bundle loads, four tools/system-prompt context register, `/status`, `/list` and `/library` routes work, and the sidebar workbench renders the full pinned/category workbench, reader and conclusion card.
+- No runtime code changes were required; this release is the compatibility metadata update plus the format-1 Discover index and corrected installation documentation.
+
 ## 1.0.0 — 2026-12-31
 
 First public release.
