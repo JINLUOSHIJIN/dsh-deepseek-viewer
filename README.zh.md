@@ -44,9 +44,11 @@ DSHM 的「插件」页有三个标签：**我的**、**插件市场**、**发�
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
-   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
-   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
+   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
+   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
    ```
+
+   > **缓存提示**：`raw.githubusercontent.com` 是权威最新版本；jsDelivr / Gcore 的 `@main` 地址有 CDN 缓存，刚发布后可能仍返回旧版本（例如仍显示 1.0.0 和旧宿主要求）。本版本请优先用 Raw，或使用上面带 `@v1.0.1` 的版本化镜像（已实测返回 1.0.1）。
 
 4. 保存后，在插件市场自己的搜索/发现区（不是顶部的「发现」标签）搜索 **DeepSeek 对话**（或 `dsh-deepseek-viewer`），点安装，按提示重启 DSHM。目录来源会显示为「DeepSeek 对话」。
 
@@ -56,9 +58,11 @@ DSHM 的「插件」页有三个标签：**我的**、**插件市场**、**发�
 
 ```text
 https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
-https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
-https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
 ```
+
+> 同样请优先用 Raw；`@main` 镜像在发布后可能短暂滞后，`@v1.0.1` 已实测返回 1.0.1（`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`）。
 
 `index.json` 已通过 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1` 的 `parseMarketIndex` 校验（`format: 1`、`dsh-deepseek-viewer@1.0.1`、git commit 固定）。保存后「发现」里应能看到 **DeepSeek 对话** 卡片。注意：官方「发现」的安装走 DSH 自身的插件管理器；在 DSHM 平板端若安装阶段报错，请改用方式 A（DSHM 平板支持的安装通道是 dshmarket 的端侧安装队列）。
 
