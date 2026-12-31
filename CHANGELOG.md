@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-31
+
+- Added **anonymous mode** (`allowAnonymous`, default `true`): without a token the workbench can start and try the public web endpoints; requests omit the `Authorization` header. When the upstream requires login, the workbench keeps the anonymous state and shows the connect-token path. Set `allowAnonymous: false` to require a token again.
+- Improved the web-login guidance and connection status text (anonymous mode label, login-ready hint).
+- Fixed the in-flight cache cleanup race after a cache clear.
+- **Fixed the DSH client-module sync failure** (`client-modules: could not load "dsh-deepseek-viewer": ... loaded without registering "dsh-deepseek-viewer" via __ModuleLoader__.load`): a missing parenthesis in the onboarding view left `client.js` syntactically invalid, so the bundle never registered. Added `test/client-bundle.test.mjs`, which parses `client.js` and asserts the `__ModuleLoader__.load({ id: 'dsh-deepseek-viewer', factory })` contract plus the injected services, so this cannot regress silently.
+- Tests now run with `node --test --test-concurrency=1 test/*.test.mjs` (25 tests).
+- Multi-version support is unchanged: `engines.dsh` remains `^0.3.0-rc.4 || ^0.4.0-rc.1`.
+
 ## 1.0.1 — 2026-12-31
 
 - Added DSH 0.4.0-rc.1 support: `engines.dsh` is now `^0.3.0-rc.4 || ^0.4.0-rc.1` (DSH 0.3.0-rc.4 and 0.4.0-rc.1 are both supported).
@@ -15,4 +24,4 @@ First public release.
 - Pinned-first list with persistent upstream pin snapshots and local pin overrides; saved pins survive upstream unpinning and chats leaving the latest 100.
 - Hierarchical custom categories (up to 4 levels): inline create/assign, add child, rename with subtree/assignment migration, delete back to Unfiled; collapsible Pinned → category tree → Unfiled grouping.
 - Token handling through the DSH credential store only; no token echo in status, tools, errors, logs, prompts or local data files; token redaction in errors; system prompt forbids asking for tokens in chat.
-- Documentation, sanitized synthetic screenshots, raster market icons, DSHM custom catalog, automated tests (24) and public-release metadata.
+- Documentation, sanitized synthetic screenshots, raster market icons, DSHM custom catalog, automated tests and public-release metadata.
