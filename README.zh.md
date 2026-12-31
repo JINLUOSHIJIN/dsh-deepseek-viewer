@@ -9,6 +9,7 @@
 ## 功能
 
 - **只读工作台**：侧边栏面板「DeepSeek 对话」提供会话列表、标题过滤、正文全文检索、三栏阅读、思考过程折叠、结论卡、复制、单会话 / 全部会话 Markdown + JSON 导出。
+- **匿名模式（默认开启）**：未配置令牌时也可打开工作台并尝试公开网页接口（不发送 `Authorization` 请求头）；接口要求登录时保留匿名状态，并在错误页/设置中引导连接 `userToken`。需要强制令牌时可在配置里设 `allowAnonymous: false`。
 - **DSH 主动读取**：插件向 DSH 系统上下文注入一条只读能力说明。当你提到“我的 DeepSeek 对话 / DeepSeek 上聊过的内容 / 帮我找某段对话 / 那里的结论”等，DSH 会直接调用 `deepseek_viewer_search/list/read/brief`，把读到的内容用于回答，不需要你再提供链接或全文。未连接时会引导你到侧边栏自行连接，不会在聊天里索要令牌。
 - **带出处的结论卡**：一句话结论、核心要点、下一步/待办、问答脉络，每条都标注来源消息序号，可点击跳回原文。**纯本地确定性抽取，不调用额外模型、不上传内容**。
 - **置顶优先与持久化**：原站 `pinned` 会话自动同步保存并排在最前（标「原站」）；也可以本地置顶任意会话（标「我的」）。原站取消置顶或会话滑出最近 100 条后，保存的置顶仍会保留并可读取。
@@ -44,11 +45,11 @@ DSHM 的「插件」页有三个标签：**我的**、**插件市场**、**发�
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
-   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
-   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
+   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/dshmarket-catalog.json
+   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/dshmarket-catalog.json
    ```
 
-   > **缓存提示**：`raw.githubusercontent.com` 是权威最新版本；jsDelivr / Gcore 的 `@main` 地址有 CDN 缓存，刚发布后可能仍返回旧版本（例如仍显示 1.0.0 和旧宿主要求）。本版本请优先用 Raw，或使用上面带 `@v1.0.1` 的版本化镜像（已实测返回 1.0.1）。
+   > **缓存提示**：`raw.githubusercontent.com` 是权威最新版本；jsDelivr / Gcore 的 `@main` 地址有 CDN 缓存，刚发布后可能仍返回旧版本（例如仍显示 1.0.0 和旧宿主要求）。本版本请优先用 Raw，或使用上面带 `@v1.1.0` 的版本化镜像（已实测返回 1.1.0）。
 
 4. 保存后，在插件市场自己的搜索/发现区（不是顶部的「发现」标签）搜索 **DeepSeek 对话**（或 `dsh-deepseek-viewer`），点安装，按提示重启 DSHM。目录来源会显示为「DeepSeek 对话」。
 
@@ -58,13 +59,13 @@ DSHM 的「插件」页有三个标签：**我的**、**插件市场**、**发�
 
 ```text
 https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
-https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
-https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/index.json
 ```
 
-> 同样请优先用 Raw；`@main` 镜像在发布后可能短暂滞后，`@v1.0.1` 已实测返回 1.0.1（`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`）。
+> 同样请优先用 Raw；`@main` 镜像在发布后可能短暂滞后，`@v1.1.0` 已实测返回 1.1.0（`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`）。
 
-`index.json` 已通过 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1` 的 `parseMarketIndex` 校验（`format: 1`、`dsh-deepseek-viewer@1.0.1`、git commit 固定）。保存后「发现」里应能看到 **DeepSeek 对话** 卡片。注意：官方「发现」的安装走 DSH 自身的插件管理器；在 DSHM 平板端若安装阶段报错，请改用方式 A（DSHM 平板支持的安装通道是 dshmarket 的端侧安装队列）。
+`index.json` 已通过 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1` 的 `parseMarketIndex` 校验（`format: 1`、`dsh-deepseek-viewer@1.1.0`、git commit 固定）。保存后「发现」里应能看到 **DeepSeek 对话** 卡片。注意：官方「发现」的安装走 DSH 自身的插件管理器；在 DSHM 平板端若安装阶段报错，请改用方式 A（DSHM 平板支持的安装通道是 dshmarket 的端侧安装队列）。
 
 **方式 C：公共目录（收录后）**
 
@@ -78,10 +79,10 @@ github:JINLUOSHIJIN/dsh-deepseek-viewer
 
 **方式 E：下载 Release 压缩包手动安装**
 
-从 [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases) 下载 `dsh-deepseek-viewer-1.0.1.tgz`，在 DSH / DSHM 的插件安装入口选择本地包，或：
+从 [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases) 下载 `dsh-deepseek-viewer-1.1.0.tgz`，在 DSH / DSHM 的插件安装入口选择本地包，或：
 
 ```bash
-dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.1.tgz
+dsh plugin --profile web add ./dsh-deepseek-viewer-1.1.0.tgz
 ```
 
 ### 在桌面 DSH / 其他 DSH 宿主安装
@@ -96,11 +97,11 @@ dsh plugin --profile web add github:JINLUOSHIJIN/dsh-deepseek-viewer
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：本插件兼容 DSH `0.3.0-rc.4`（`^0.3.0-rc.4`）与 DSH `0.4.0-rc.1`（`^0.4.0-rc.1`）。1.0.1 已在隔离的 DSH 0.4.0-rc.1 Web profile（Windows）上验证：插件加载、四个工具/系统提示注册、`/status`、`/list`、`/library` 路由正常，侧边栏工作台完整渲染（置顶分组、阅读区、结论卡）。**DSHM 平板真机**仍未实测（没有 HarmonyOS 设备）；如果你在 DSHM 里遇到安装或界面问题，请附上 DSHM 版本、DSH 核心版本与报错信息反馈。
+安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：本插件兼容 DSH `0.3.0-rc.4`（`^0.3.0-rc.4`）与 DSH `0.4.0-rc.1`（`^0.4.0-rc.1`）。1.1.0 已在隔离的 DSH 0.4.0-rc.1 Web profile（Windows）上验证：插件加载、四个工具/系统提示注册、`/status`、`/list`、`/library` 路由正常，侧边栏工作台完整渲染（置顶分组、阅读区、结论卡）。**DSHM 平板真机**仍未实测（没有 HarmonyOS 设备）；如果你在 DSHM 里遇到安装或界面问题，请附上 DSHM 版本、DSH 核心版本与报错信息反馈。
 
 ## 首次连接（约 1 分钟）
 
-1. 在浏览器登录 `chat.deepseek.com`。
+1. 在浏览器新标签打开并登录 `chat.deepseek.com`（插件不会读取或保存你的密码）。
 2. 打开该页面的 DevTools → Console，运行下面的脚本（或在 Application → Local Storage → `chat.deepseek.com` 中复制 `userToken` 的值）：
 
    ```js
@@ -153,7 +154,9 @@ DSH 会按需调用 `deepseek_viewer_list/search`、再 `read/brief`，把这些
 
 ## 配置参考
 
-`cordis.patch.yml` 可调 Host 参数：`credentialRef`、`baseUrl`、`pageSize`（2–100，默认 100）、`maxConversations`（默认 100）、`requestTimeoutMs`、`cacheTtlMs`、`maxCacheEntries`、`maxResponseBytes`、`maxHistoryChars`、`maxToolChars`、`briefMaxTurns`。
+`cordis.patch.yml` 可调 Host 参数：`credentialRef`、`baseUrl`、`allowAnonymous`（默认 `true`，允许在没有令牌时尝试网页公开接口）、`pageSize`（2–100，默认 100）、`maxConversations`（默认 100）、`requestTimeoutMs`、`cacheTtlMs`、`maxCacheEntries`、`maxResponseBytes`、`maxHistoryChars`、`maxToolChars`、`briefMaxTurns`。
+
+匿名模式会省略 Authorization 请求头。DeepSeek 网页接口允许匿名访问时，插件可直接读取公开内容。接口要求登录时，工作台会保留匿名状态并提示连接令牌。登录流程始终在 `chat.deepseek.com` 完成，插件不会接触密码。
 
 `pageSize` 不能设为 1：实时接口会以 HTTP 200 + `biz_code=1 / "illegal count"` 拒绝 `count=1`，因此默认与验证均使用 `count=20` 或更大值。
 
@@ -161,9 +164,10 @@ DSH 会按需调用 `deepseek_viewer_list/search`、再 `read/brief`，把这些
 
 在 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1`（Windows / Web profile，Node 24）验证：
 
-- **24 项 Host 自动化测试全部通过**：`node --test --test-isolation=none test/*.test.mjs`。覆盖令牌解析、归一化、HTTP/业务错误脱敏、结论抽取、目录/读取/搜索/偏好、路由与工具、分类树 CRUD/级联迁移、置顶持久化/本地覆盖/损坏文件回退等。
+- **25 项 Host 自动化测试全部通过**：`node --test --test-concurrency=1 test/*.test.mjs`。覆盖令牌解析、归一化、HTTP/业务错误脱敏、结论抽取、目录/读取/搜索/偏好、路由与工具、分类树 CRUD/级联迁移、置顶持久化/本地覆盖/损坏文件回退、匿名模式状态与请求头，以及 **`client-bundle.test.mjs` 对 `client.js` 的 `__ModuleLoader__.load({ id: 'dsh-deepseek-viewer', factory })` 注册与注入契约**（此类错误曾导致 DSH 插件页报 `loaded without registering`，现已用测试防回归）。
 - 本地 mock 的 UI 端到端走查（合成数据）：连接、三栏阅读、Markdown 表格/代码、思考过程、结论卡与引用跳转、全文检索、设置、导出、置顶分组、分类创建/归并/子级/重命名/删除、本地置顶与分类标签。公开截图来自这一组合成数据。
 - **DSH 0.4.0-rc.1 兼容性实测**：在独立 DSH_HOME 中安装 0.4.0-rc.1 并以 mock API 加载插件；旧 `^0.3.0-rc.4` 会被宿主以引擎不兼容跳过，将范围改为 `^0.3.0-rc.4 || ^0.4.0-rc.1` 后成功加载。Host：`/status`（凭据 env 来源）、`/list`（4 个 mock 会话、置顶优先）、`/library`（2 条原站置顶快照）均正常；用户界面：侧边栏入口与三栏工作台（置顶/其他会话、阅读区、结论卡）完整渲染。**未改动运行时代码**。
+- **1.1.0 修复**：补齐登录引导新增段落缺失的括号，`client.js` 恢复合法语法并重新通过 `__ModuleLoader__` 注册；新增客户端 bundle 契约测试。多版本兼容范围保持不变（DSH 0.3.0-rc.4 / 0.4.0-rc.1）。
 - 真实 `chat.deepseek.com` 接口的读取、业务错误映射与置顶同步曾在开发阶段验证；本公开仓库不包含任何真实账号数据、令牌、会话标题或原始验证日志。
 - **未验证 / 限制**：HarmonyOS / DSHM 平板真机安装与交互未实测；已实测的宿主版本为 DSH 0.3.0-rc.4 与 0.4.0-rc.1，其他版本（如 0.4.0-rc.2 / 0.4.1）未单独验证；未在 QQ 等外部渠道做 Aurabot 端到端回归；未做真实账号的完整导出逐字核对。
 
