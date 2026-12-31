@@ -1,6 +1,6 @@
 {
   "name": "dsh-deepseek-viewer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read-only DeepSeek chat workbench and agent tools for DeepSeek Harness: search and read chat.deepseek.com history, extract cited conclusion cards, export Markdown/JSON, pin chats and organize them in a category tree.",
   "license": "MIT",
   "author": "JINLUOSHIJIN (https://github.com/JINLUOSHIJIN)",
@@ -62,7 +62,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test --test-isolation=none test/*.test.mjs"
