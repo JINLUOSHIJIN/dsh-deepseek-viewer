@@ -20,11 +20,11 @@
       "url": "https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer",
       "category": "tools",
       "description": {
-        "zh": "只读的 DeepSeek 网页对话工作台与 Agent 工具：检索并阅读 chat.deepseek.com 历史对话、提取带出处的结论卡、导出 Markdown/JSON，还可置顶并按分类树整理。兼容 DSH 0.3.0-rc.4 与 0.4.0-rc.1。需在插件输入框连接 DeepSeek 网页 userToken，不修改网页端内容。",
-        "en": "Read-only DeepSeek chat workbench and agent tools for DeepSeek Harness: search and read chat.deepseek.com history, extract cited conclusion cards, export Markdown/JSON, pin chats and organize them in a category tree. Compatible with DSH 0.3.0-rc.4 and 0.4.0-rc.1. Connect with a DeepSeek web userToken in the plugin field; nothing on the website is modified."
+        "zh": "只读的 DeepSeek 网页对话工作台与 Agent 工具：检索并阅读 chat.deepseek.com 历史对话、提取带出处的结论卡、导出 Markdown/JSON，还可置顶并按分类树整理。兼容 DSH 0.3.0-rc.4 与 0.4.0-rc.1；支持匿名模式尝试公开接口，也可在插件输入框连接 DeepSeek 网页 userToken，不修改网页端内容。",
+        "en": "Read-only DeepSeek chat workbench and agent tools for DeepSeek Harness: search and read chat.deepseek.com history, extract cited conclusion cards, export Markdown/JSON, pin chats and organize them in a category tree. Compatible with DSH 0.3.0-rc.4 and 0.4.0-rc.1; supports anonymous mode for public endpoints or connect with a DeepSeek web userToken in the plugin field. Nothing on the website is modified."
       },
       "npm": null,
-      "version": "1.0.1",
+      "version": "1.1.0",
       "install": "dsh plugin --profile web add github:JINLUOSHIJIN/dsh-deepseek-viewer",
       "added": "2026-12-31",
       "icon": "https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/assets/icon-180.png",
