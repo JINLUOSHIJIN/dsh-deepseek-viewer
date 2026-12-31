@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DeepSeek Chat Viewer",
+    "zh": "DeepSeek 对话"
+  },
+  "description": {
+    "en": "Read-only DeepSeek chat workbench and agent tools for DeepSeek Harness.",
+    "zh": "只读的 DeepSeek 网页对话工作台与 Agent 工具，用于 DeepSeek Harness。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools & Capabilities",
+          "zh": "工具与能力"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-deepseek-viewer",
+      "title": {
+        "en": "DeepSeek Chat Viewer",
+        "zh": "DeepSeek 对话"
+      },
+      "description": {
+        "en": "Read-only DeepSeek chat workbench and agent tools for DeepSeek Harness: search and read chat.deepseek.com history, extract cited conclusion cards, export Markdown/JSON, pin chats and organize them in a category tree.",
+        "zh": "只读的 DeepSeek 网页对话工作台与 Agent 工具：检索并阅读 chat.deepseek.com 历史对话、提取带出处的结论卡、导出 Markdown/JSON，还可置顶并按分类树整理。"
+      },
+      "icon": "https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/assets/icon-180.png",
+      "author": "JINLUOSHIJIN",
+      "homepage": "https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer",
+      "repository": {
+        "url": "https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "deepseek",
+          "chat",
+          "viewer",
+          "export",
+          "conclusions",
+          "agent-tools"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798691899,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer",
+            "commit": "3ead414abbfc4fbb05caf6c5f437f49a5c1976e9"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}
