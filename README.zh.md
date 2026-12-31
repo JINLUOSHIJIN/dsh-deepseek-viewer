@@ -97,7 +97,7 @@ dsh plugin --profile web add github:JINLUOSHIJIN/dsh-deepseek-viewer
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：本插件兼容 DSH `0.3.0-rc.4`（`^0.3.0-rc.4`）与 DSH `0.4.0-rc.1`（`^0.4.0-rc.1`）。1.1.0 已在隔离的 DSH 0.4.0-rc.1 Web profile（Windows）上验证：插件加载、四个工具/系统提示注册、`/status`、`/list`、`/library` 路由正常，侧边栏工作台完整渲染（置顶分组、阅读区、结论卡）。**DSHM 平板真机**仍未实测（没有 HarmonyOS 设备）；如果你在 DSHM 里遇到安装或界面问题，请附上 DSHM 版本、DSH 核心版本与报错信息反馈。
+安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：本插件兼容 DSH `0.3.0-rc.4`（`^0.3.0-rc.4`）与 DSH `0.4.0-rc.1`（`^0.4.0-rc.1`）。DSH 0.4.0-rc.1 的兼容性已在隔离的 Web profile（Windows）上验证（由 1.0.1 完成宿主加载、路由与工作台渲染的实测）；1.1.0 保留同一 `engines` 与 Host 适配，并新增匿名模式和客户端注册修复。**DSHM 平板真机**仍未实测（没有 HarmonyOS 设备）；如果你在 DSHM 里遇到安装或界面问题，请附上 DSHM 版本、DSH 核心版本与报错信息反馈。
 
 ## 首次连接（约 1 分钟）
 
@@ -162,11 +162,11 @@ DSH 会按需调用 `deepseek_viewer_list/search`、再 `read/brief`，把这些
 
 ## 测试与验证
 
-在 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1`（Windows / Web profile，Node 24）验证：
+DSH 0.3.0-rc.4 / 0.4.0-rc.1 兼容性验证记录（Windows / Web profile，Node 24）：
 
 - **25 项 Host 自动化测试全部通过**：`node --test --test-concurrency=1 test/*.test.mjs`。覆盖令牌解析、归一化、HTTP/业务错误脱敏、结论抽取、目录/读取/搜索/偏好、路由与工具、分类树 CRUD/级联迁移、置顶持久化/本地覆盖/损坏文件回退、匿名模式状态与请求头，以及 **`client-bundle.test.mjs` 对 `client.js` 的 `__ModuleLoader__.load({ id: 'dsh-deepseek-viewer', factory })` 注册与注入契约**（此类错误曾导致 DSH 插件页报 `loaded without registering`，现已用测试防回归）。
 - 本地 mock 的 UI 端到端走查（合成数据）：连接、三栏阅读、Markdown 表格/代码、思考过程、结论卡与引用跳转、全文检索、设置、导出、置顶分组、分类创建/归并/子级/重命名/删除、本地置顶与分类标签。公开截图来自这一组合成数据。
-- **DSH 0.4.0-rc.1 兼容性实测**：在独立 DSH_HOME 中安装 0.4.0-rc.1 并以 mock API 加载插件；旧 `^0.3.0-rc.4` 会被宿主以引擎不兼容跳过，将范围改为 `^0.3.0-rc.4 || ^0.4.0-rc.1` 后成功加载。Host：`/status`（凭据 env 来源）、`/list`（4 个 mock 会话、置顶优先）、`/library`（2 条原站置顶快照）均正常；用户界面：侧边栏入口与三栏工作台（置顶/其他会话、阅读区、结论卡）完整渲染。**未改动运行时代码**。
+- **DSH 0.4.0-rc.1 兼容性实测（1.0.1 时完成）**：在独立 DSH_HOME 中安装 0.4.0-rc.1 并以 mock API 加载插件；旧 `^0.3.0-rc.4` 会被宿主以引擎不兼容跳过，将范围改为 `^0.3.0-rc.4 || ^0.4.0-rc.1` 后成功加载。Host：`/status`（凭据 env 来源）、`/list`（4 个 mock 会话、置顶优先）、`/library`（2 条原站置顶快照）均正常；用户界面：侧边栏入口与三栏工作台（置顶/其他会话、阅读区、结论卡）完整渲染。**未改动运行时代码**。1.1.0 的匿名模式/客户端语法修复未在 0.4 宿主上重跑完整回归，仅保留引擎范围并共用同一 `__ModuleLoader__` 注册契约。
 - **1.1.0 修复**：补齐登录引导新增段落缺失的括号，`client.js` 恢复合法语法并重新通过 `__ModuleLoader__` 注册；新增客户端 bundle 契约测试。多版本兼容范围保持不变（DSH 0.3.0-rc.4 / 0.4.0-rc.1）。
 - 真实 `chat.deepseek.com` 接口的读取、业务错误映射与置顶同步曾在开发阶段验证；本公开仓库不包含任何真实账号数据、令牌、会话标题或原始验证日志。
 - **未验证 / 限制**：HarmonyOS / DSHM 平板真机安装与交互未实测；已实测的宿主版本为 DSH 0.3.0-rc.4 与 0.4.0-rc.1，其他版本（如 0.4.0-rc.2 / 0.4.1）未单独验证；未在 QQ 等外部渠道做 Aurabot 端到端回归；未做真实账号的完整导出逐字核对。
