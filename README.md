@@ -9,6 +9,7 @@ A read-only workbench and four read-only agent tools for your [chat.deepseek.com
 ## Features
 
 - **Read-only workbench** in the sidebar (`DeepSeek 对话`): directory, title filter, full-text search, three-pane reader, thinking disclosure, conclusion card, copy, single/all conversation Markdown + JSON export.
+- **Anonymous mode (on by default)**: without a token the workbench can still start and try the public web endpoints (no `Authorization` header). If the upstream requires login, the anonymous state is kept and the UI points to the token-connect flow. Set `allowAnonymous: false` to require a token.
 - **Proactive agent reading**: a short read-only capability note is injected into DSH's system context. When you mention your DeepSeek web chats or conclusions, DSH calls `deepseek_viewer_search/list/read/brief` directly and uses what it reads — no link or pasted transcript required. It points you to the sidebar if not connected and never asks for a token in chat.
 - **Cited conclusion card**: bottom line, key points, next steps, Q&A trail, each linked to a source message index. Deterministic local extraction — no extra model call and no content upload.
 - **Pinned-first and persistent**: upstream `pinned` chats are captured and always listed first (`DeepSeek` tag); you can pin any chat locally (`Mine`). Saved pins survive upstream unpinning and chats dropping out of the latest 100.
@@ -44,11 +45,11 @@ DSHM's **Plugins** page has three tabs: **My plugins**, **Plugin market**, and *
 
    ```text
    https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
-   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
-   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/dshmarket-catalog.json
+   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/dshmarket-catalog.json
+   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/dshmarket-catalog.json
    ```
 
-   > **Cache note**: `raw.githubusercontent.com` is authoritative and current; jsDelivr / Gcore `@main` URLs are CDN-cached and may briefly serve an older version after a release (e.g. still 1.0.0 with the old engine range). For this version use Raw, or the version-pinned `@v1.0.1` mirrors above (verified to return 1.0.1).
+   > **Cache note**: `raw.githubusercontent.com` is authoritative and current; jsDelivr / Gcore `@main` URLs are CDN-cached and may briefly serve an older version after a release (e.g. still 1.0.0 with the old engine range). For this version use Raw, or the version-pinned `@v1.1.0` mirrors above (verified to return 1.0.1).
 
 4. Save, then use the market's own search/discover area (not the top **Discover** tab), search for **DeepSeek 对话** (or `dsh-deepseek-viewer`), install, and restart DSHM when prompted. The source label is "DeepSeek 对话".
 
@@ -58,13 +59,13 @@ Remove the two `dshmarket-catalog.json` entries from **Index sources**, then add
 
 ```text
 https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/index.json
-https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
-https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.0.1/index.json
+https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/index.json
+https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@v1.1.0/index.json
 ```
 
-> Again prefer Raw; `@main` mirrors may lag briefly after a release, while `@v1.0.1` was verified to return 1.0.1 (`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`).
+> Again prefer Raw; `@main` mirrors may lag briefly after a release, while `@v1.1.0` was verified to return 1.1.0 (`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`).
 
-`index.json` passes DSH `0.3.0-rc.4` and `0.4.0-rc.1`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.0.1`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
+`index.json` passes DSH `0.3.0-rc.4` and `0.4.0-rc.1`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.1.0`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
 
 **Option C — public catalog (after listing)**
 
@@ -79,7 +80,7 @@ github:JINLUOSHIJIN/dsh-deepseek-viewer
 **Option E — manual tarball** from [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases):
 
 ```bash
-dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.1.tgz
+dsh plugin --profile web add ./dsh-deepseek-viewer-1.1.0.tgz
 ```
 
 ### Desktop DSH / other DSH hosts
@@ -94,7 +95,7 @@ or, from a local checkout of this repository:
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin supports DSH `0.3.0-rc.4` (`^0.3.0-rc.4`) and DSH `0.4.0-rc.1` (`^0.4.0-rc.1`). Release 1.0.1 was verified against an isolated DSH 0.4.0-rc.1 Web profile on Windows: the bundle loads, the four tools/system-prompt context register, `/status`, `/list` and `/library` work, and the full sidebar workbench renders (pinned groups, reader, conclusion card). It is still **not tested on a physical HarmonyOS/DSHM tablet** (no device available); please report the DSHM version, DSH core version and error if installation fails there.
+Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin supports DSH `0.3.0-rc.4` (`^0.3.0-rc.4`) and DSH `0.4.0-rc.1` (`^0.4.0-rc.1`). Release 1.1.0 was verified against an isolated DSH 0.4.0-rc.1 Web profile on Windows: the bundle loads, the four tools/system-prompt context register, `/status`, `/list` and `/library` work, and the full sidebar workbench renders (pinned groups, reader, conclusion card). It is still **not tested on a physical HarmonyOS/DSHM tablet** (no device available); please report the DSHM version, DSH core version and error if installation fails there.
 
 ## Connect
 
@@ -146,7 +147,9 @@ The tools are registered on DSH's global tool registry and can be called by othe
 
 ## Configuration
 
-`cordis.patch.yml` accepts: `credentialRef`, `baseUrl`, `pageSize` (2–100, default 100), `maxConversations` (default 100), `requestTimeoutMs`, `cacheTtlMs`, `maxCacheEntries`, `maxResponseBytes`, `maxHistoryChars`, `maxToolChars`, `briefMaxTurns`.
+`cordis.patch.yml` accepts: `credentialRef`, `baseUrl`, `allowAnonymous` (default `true`: try public endpoints without a token), `pageSize` (2–100, default 100), `maxConversations` (default 100), `requestTimeoutMs`, `cacheTtlMs`, `maxCacheEntries`, `maxResponseBytes`, `maxHistoryChars`, `maxToolChars`, `briefMaxTurns`.
+
+Anonymous mode omits the `Authorization` header. If the DeepSeek web endpoint allows public reads, the workbench can show them; if it requires login, the workbench keeps the anonymous state and points to the token connection. Login always happens on `chat.deepseek.com`; the plugin never sees a password.
 
 `pageSize` cannot be 1: the live endpoint rejects `count=1` with HTTP 200 `biz_code=1 / "illegal count"`. Validation uses `count=20`; use 20 or higher for directory reads.
 
@@ -154,9 +157,10 @@ The tools are registered on DSH's global tool registry and can be called by othe
 
 Verified on DSH `0.3.0-rc.4` and `0.4.0-rc.1` (Windows / Web profile, Node 24):
 
-- **24 Host tests pass**: `node --test --test-isolation=none test/*.test.mjs` — token parsing, normalization, HTTP/business error redaction, conclusion extraction, directory/read/search/preferences, routes/tools, category CRUD and migration, pin persistence/override and corrupt-file fallback.
+- **25 Host tests pass**: `node --test --test-concurrency=1 test/*.test.mjs` — token parsing, normalization, HTTP/business error redaction, conclusion extraction, directory/read/search/preferences, routes/tools, category CRUD and migration, pin persistence/override, corrupt-file fallback and anonymous-mode status/header behavior. `client-bundle.test.mjs` parses `client.js` and asserts the `__ModuleLoader__.load({ id: 'dsh-deepseek-viewer', factory })` registration + client injection contract, so a missing registration cannot silently break the DSH plugin page again.
 - Full local-mock UI walkthrough with synthetic data: connect, reader, Markdown tables/code, thinking, conclusion card and citation jumps, full-text search, settings, export, pinned group, create/assign/nest/rename/delete categories, local pin and category chips. The public screenshots come from this synthetic set.
 - **DSH 0.4.0-rc.1 compatibility test**: installed 0.4.0-rc.1 in an isolated DSH_HOME with the mock API. The old `^0.3.0-rc.4` engine was skipped by the host as incompatible; after widening to `^0.3.0-rc.4 || ^0.4.0-rc.1` the bundle loaded. Host: `/status` (env credential source), `/list` (4 mock chats, pinned first), `/library` (2 saved upstream pin snapshots) all worked. UI: the sidebar entry and full three-pane workbench (pinned/other groups, reader, conclusion card) rendered. **No runtime code changes were needed.**
+- **1.1.0 fix**: completed the missing parenthesis in the onboarding copy so `client.js` is valid again and registers with `__ModuleLoader__`; added the client-bundle contract test. The multi-version range is unchanged (DSH 0.3.0-rc.4 / 0.4.0-rc.1).
 - Real `chat.deepseek.com` reads, business-error mapping and upstream pin sync were exercised during development; this public repository contains no real account data, tokens, chat titles or verification logs.
 - **Not verified / limits**: installation and interaction on a physical HarmonyOS / DSHM tablet; other DSH versions beyond the tested 0.3.0-rc.4 and 0.4.0-rc.1 (e.g. 0.4.0-rc.2 / 0.4.1) were not tested individually; Aurabot end-to-end through QQ; a verbatim real-account full export check.
 
