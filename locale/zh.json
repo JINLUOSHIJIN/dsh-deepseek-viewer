@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek 对话提取",
+    "description": "在 DSH 侧边栏「DeepSeek 对话」中只读查看 chat.deepseek.com 的历史对话：按标题或正文搜索、阅读原文与思考过程、生成带出处的结论卡，并导出 Markdown / JSON（单会话或全部）。同时提供 deepseek_viewer_list、deepseek_viewer_search、deepseek_viewer_read、deepseek_viewer_brief 四个工具，供 DSH 与 Aurabot 调用。首次使用需在插件页粘贴网页 userToken（等同登录态）；令牌只保存在本机 DSH 凭据库，只发给 chat.deepseek.com。插件只做只读访问，但使用非官方网页接口，可能随网页改版失效；对话正文不落盘。停用插件后侧边栏页面、工具与路由都会移除。"
+  }
+}

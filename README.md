@@ -1,0 +1,147 @@
+# DeepSeek Chat Viewer (`dsh-deepseek-viewer`)
+
+A read-only workbench and four read-only agent tools for your [chat.deepseek.com](https://chat.deepseek.com) conversations inside **DeepSeek Harness (DSH)**. Search and read chats with their thinking, build cited conclusion cards, export Markdown / JSON, pin important chats, and organize them in a category tree.
+
+![DeepSeek Chat workbench](docs/screenshots/workbench.webp)
+
+> Screenshots use synthetic mock data from this repository and are cropped to the plugin panel only — host sidebars, browser chrome, account information and third-party desktop overlays are excluded. No real account content is shown.
+
+## Features
+
+- **Read-only workbench** in the sidebar (`DeepSeek 对话`): directory, title filter, full-text search, three-pane reader, thinking disclosure, conclusion card, copy, single/all conversation Markdown + JSON export.
+- **Proactive agent reading**: a short read-only capability note is injected into DSH's system context. When you mention your DeepSeek web chats or conclusions, DSH calls `deepseek_viewer_search/list/read/brief` directly and uses what it reads — no link or pasted transcript required. It points you to the sidebar if not connected and never asks for a token in chat.
+- **Cited conclusion card**: bottom line, key points, next steps, Q&A trail, each linked to a source message index. Deterministic local extraction — no extra model call and no content upload.
+- **Pinned-first and persistent**: upstream `pinned` chats are captured and always listed first (`DeepSeek` tag); you can pin any chat locally (`Mine`). Saved pins survive upstream unpinning and chats dropping out of the latest 100.
+- **Hierarchical categories**: up to four levels (e.g. `Work/DSH/Plugins`), created inline while classifying or managed from **Manage categories** (add children, rename with subtree/assignment migration, delete back to Unfiled). The list groups Pinned → category tree → Unfiled, collapsible; pinned rows keep their category chip.
+- **Four read-only agent tools**: `deepseek_viewer_list`, `deepseek_viewer_search`, `deepseek_viewer_read`, `deepseek_viewer_brief` — readable by id, title or URL, with pagination and bounded output.
+
+| Pinned + categories | Classify & pin |
+| --- | --- |
+| ![Pinned and categories](docs/screenshots/pinned-categories.webp) | ![Classify dialog](docs/screenshots/classify-dialog.webp) |
+
+| Full-text search | Manage categories |
+| --- | --- |
+| ![Search](docs/screenshots/search.webp) | ![Category manager](docs/screenshots/category-manager.webp) |
+
+## Install
+
+Requires DSH `0.3.0-rc.4` (`engines.dsh: ^0.3.0-rc.4`). Pure ESM, no third-party runtime dependencies, no build step and no native module.
+
+### In the DSHM tablet app's plugin market
+
+DSHM's plugin market is the bundled dshmarket. This is a general DSH plugin (it does not depend on the DSHM shell). Use the GitHub source or a custom catalog:
+
+**Option A — custom catalog (available immediately, no public review wait)**
+
+1. Open DSHM → **Plugins** → **Plugin market** (dshmarket).
+2. Go to **Settings → Advanced → Plugin catalogs → Add catalog**.
+3. Enter this repository's catalog URL (Raw first, jsDelivr as fallback):
+
+   ```text
+   https://raw.githubusercontent.com/JINLUOSHIJIN/dsh-deepseek-viewer/main/dshmarket-catalog.json
+   https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
+   https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/dshmarket-catalog.json
+   ```
+
+4. Save, return to **Discover**, search for **DeepSeek 对话** (or `dsh-deepseek-viewer`), install, and restart DSHM when prompted. The source label is "DeepSeek 对话".
+
+**Option B — public catalog (after listing)**
+
+This repository is submitted to [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin), which feeds DSHM's public catalog. Once listed, search **DeepSeek 对话** directly with no custom catalog needed. That catalog requires repositories to be at least 24 hours old, so a fresh repository's listing PR clears the age gate automatically after that; see the repository's PR link for status.
+
+**Option C — paste a GitHub spec** in DSHM's plugin install entry:
+
+```text
+github:JINLUOSHIJIN/dsh-deepseek-viewer
+```
+
+**Option D — manual tarball** from [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases):
+
+```bash
+dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.0.tgz
+```
+
+### Desktop DSH / other DSH hosts
+
+```bash
+dsh plugin --profile web add github:JINLUOSHIJIN/dsh-deepseek-viewer
+```
+
+or, from a local checkout of this repository:
+
+```bash
+dsh plugin --profile web add ./dsh-deepseek-viewer
+```
+
+Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin has been verified with DSH 0.3.0-rc.4 Web profile on Windows (automated tests and local mock UI), but **not on a physical HarmonyOS/DSHM tablet**. Please report the DSH/DSHM version and error if installation fails there.
+
+## Connect
+
+1. Sign in to `chat.deepseek.com` in a browser.
+2. In DevTools → Console run the snippet (or copy `userToken` from Application → Local Storage → `chat.deepseek.com`):
+
+   ```js
+   copy(JSON.parse(localStorage.userToken).value)
+   ```
+
+3. Open **DeepSeek 对话** in DSH, paste the value into **DeepSeek 网页 userToken** and click **连接并验证**. The token is validated before it is saved.
+
+> **Token safety**: a `userToken` is equivalent to your DeepSeek web login. Paste it only into the plugin's password field — never into chat, screenshots, issues or any public place. If it is exposed, sign out and back in at `chat.deepseek.com` to rotate it, then enter the new token in the plugin settings. The plugin never echoes the token in tool results, page status, logs, prompts, exports or config; no tool can read or set it; and the system note tells agents never to ask you to paste it in chat.
+
+## Usage
+
+- **Find**: title filtering as you type; press Enter to search message text across recent chats; jump to and highlight the matching message.
+- **Read**: safe Markdown for headings, lists, tables, quotes, code blocks and inline code; optional thinking view; links limited to `http(s):` and `mailto:`.
+- **Pins & categories**: use the folder button on a row or **分类** in the reader toolbar to toggle a pin, choose a category or enter a new path (`Work/DSH` is created and assigned on save). The folder button in the list header opens **Manage categories** (new root/child, rename with migration, delete back to Unfiled). Groups are always Pinned → category tree → Unfiled; collapse a group from its header.
+- **Conclusion card**: bottom line, key points, next steps and Q&A trail; click **依据：消息 #N** to jump to the source. Configure point/turn counts and extraction in settings.
+- **Export**: current or all chats, Markdown or JSON (optional cards). All-chat export shows progress and skips failed chats with a notice.
+- **Settings**: thinking default, density, points, Q&A turns, action items, token update, disconnect, cache clearing.
+
+### Let DSH read your DeepSeek chats
+
+Once connected, just ask, for example:
+
+- "Find the DeepSeek chat where I discussed backup options and summarize the conclusion."
+- "Use my DeepSeek discussion about this project to answer."
+- "List the next steps from my latest DeepSeek chat."
+
+DSH calls `deepseek_viewer_list/search` and then `read/brief` as needed and uses the content in its answer. If it does not trigger on a vague request, name the tool: "call deepseek_viewer_search with `backup`". The tools are read-only: nothing is sent, deleted or modified on the DeepSeek website.
+
+The tools are registered on DSH's global tool registry and can be called by other agents that have access to global tools (for example Aurabot owner sessions); group-guest visibility depends on that agent's own allowlist. Other plugins can use the read-only `ctx.get('deepseekViewer')` face (`status`, `listConversations`, `searchConversations`, `readConversation`, `briefConversation`, `libraryState`).
+
+## Data & security
+
+- **Read-only**: only `GET /api/v0/chat_session/fetch_page` and `GET /api/v0/chat/history_messages`; no send/delete/rename endpoints are called.
+- **Token**: stored in the DSH credential store (default ref `DEEPSEEK_WEB_TOKEN`, configurable via `credentialRef`) or supplied by an environment variable of the same name; sent only to `baseUrl` (default `https://chat.deepseek.com`). Only the browser password field can submit it; there is no set-token tool; status exposes only `configured / writable / source` metadata; errors are redacted against the real token and `Bearer …` patterns.
+- **Conversation content**: cached in Host memory only (default 60 s TTL, 40-chat LRU); never written to plugin files. Exports are saved by the browser where you choose.
+- **Local files**:
+  - `$DSH_HOME/cache/deepseek-viewer/preferences.json` — reading/extraction preferences.
+  - `$DSH_HOME/data/deepseek-viewer/library.json` — category paths, assignments, pin flags and a title/time/upstream-flag snapshot of pinned chats. **No message bodies and no token.** Deleting it resets categories/pins without touching your DeepSeek account; upstream pins are re-synced on the next directory read.
+- **Routes**: `/__deepseek-viewer/*` accepts loopback hosts and same-origin requests only (`dsh-app:` or the same loopback authority); cross-origin requests get 403; request bodies are capped at 64 KiB.
+- **Privacy boundary**: pinned snapshots store chat titles under the local data directory; consider whether that is appropriate for your titles. Nothing is uploaded to a third party.
+- **Unofficial API**: the `chat.deepseek.com` web API may change when DeepSeek updates its site; using a web login token with a local tool is at your own discretion and subject to DeepSeek's terms. This is an independent community plugin, not affiliated with or endorsed by DeepSeek.
+- **Content limits**: text and thinking only; images, attachments and web-search result bodies are not parsed; `INCOMPLETE` replies are marked with available text kept. The web endpoint currently exposes at most the latest 100 chats (signalled by `has_more`); older chats cannot be paged through it.
+- **Conclusion card** is deterministic and extractive, good for quick orientation and citations, not semantic reasoning; use `read` with an agent for deeper analysis.
+
+## Configuration
+
+`cordis.patch.yml` accepts: `credentialRef`, `baseUrl`, `pageSize` (2–100, default 100), `maxConversations` (default 100), `requestTimeoutMs`, `cacheTtlMs`, `maxCacheEntries`, `maxResponseBytes`, `maxHistoryChars`, `maxToolChars`, `briefMaxTurns`.
+
+`pageSize` cannot be 1: the live endpoint rejects `count=1` with HTTP 200 `biz_code=1 / "illegal count"`. Validation uses `count=20`; use 20 or higher for directory reads.
+
+## Tests & verification
+
+Verified on DSH `0.3.0-rc.4` (Windows / Web profile, Node 24):
+
+- **24 Host tests pass**: `node --test --test-isolation=none test/*.test.mjs` — token parsing, normalization, HTTP/business error redaction, conclusion extraction, directory/read/search/preferences, routes/tools, category CRUD and migration, pin persistence/override and corrupt-file fallback.
+- Full local-mock UI walkthrough with synthetic data: connect, reader, Markdown tables/code, thinking, conclusion card and citation jumps, full-text search, settings, export, pinned group, create/assign/nest/rename/delete categories, local pin and category chips. The public screenshots come from this synthetic set.
+- Real `chat.deepseek.com` reads, business-error mapping and upstream pin sync were exercised during development; this public repository contains no real account data, tokens, chat titles or verification logs.
+- **Not verified / limits**: installation and interaction on a physical HarmonyOS / DSHM tablet; compatibility with other DSH versions; Aurabot end-to-end through QQ; a verbatim real-account full export check.
+
+## License
+
+MIT — see [LICENSE](LICENSE). DeepSeek, DeepSeek Harness and related marks belong to their respective owners; this is an independent community project with no official endorsement.
+
+- Issues: [GitHub Issues](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/issues)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)

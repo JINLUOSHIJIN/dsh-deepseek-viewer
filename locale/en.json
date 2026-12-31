@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek chat extraction",
+    "description": "Read chat.deepseek.com history in DSH: open DeepSeek chat in the sidebar to search titles or message text, read conversations and thinking, build a cited conclusion card, and export Markdown or JSON for one chat or all chats. Four tools — deepseek_viewer_list, deepseek_viewer_search, deepseek_viewer_read and deepseek_viewer_brief — expose the same capability to DSH and Aurabot. First use requires pasting a web userToken in the plugin page (it is a login credential); it is stored only in the local DSH credential store and sent only to chat.deepseek.com. Access is read-only but uses an unofficial web API that may change when DeepSeek updates; conversations are not written to disk. Disabling the plugin removes its page, tools and routes."
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dsvIconBubble" x1="7" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5c9bff"/>
+      <stop offset="1" stop-color="#2f6fed"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 7.2h16.2c2.4 0 4.3 1.9 4.3 4.3v9.2c0 2.4-1.9 4.3-4.3 4.3h-6.1l-6.6 4.1v-4.1H10c-2.4 0-4.3-1.9-4.3-4.3v-9.2c0-2.4 1.9-4.3 4.3-4.3z" fill="url(#dsvIconBubble)"/>
+  <path d="M12 13.2h11.2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+  <path d="M12 17.4h8.2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 21.5h5.4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M25.3 5.3l1.25 3.15 3.15 1.25-3.15 1.25-1.25 3.15-1.25-3.15-3.15-1.25 3.15-1.25 1.25-3.15z" fill="#ffd166" stroke="#fff" stroke-width=".8"/>
+</svg>
