@@ -33,6 +33,8 @@ DSHM's plugin market is the bundled dshmarket. This is a general DSH plugin (it 
 
 **Option A — custom catalog (available immediately, no public review wait)**
 
+> Custom catalogs require dshmarket ≥ 1.78.0 (satisfied by DSHM 1.2.2; if your market has no "Plugin catalogs" setting, update dshmarket in the market first).
+
 1. Open DSHM → **Plugins** → **Plugin market** (dshmarket).
 2. Go to **Settings → Advanced → Plugin catalogs → Add catalog**.
 3. Enter this repository's catalog URL (Raw first, jsDelivr as fallback):
