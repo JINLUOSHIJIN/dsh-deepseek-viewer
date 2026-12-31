@@ -47,7 +47,7 @@ DSHM 的插件市场是内置的 dshmarket。本插件是通用 DSH 插件（不
 
 **方式 B：公共目录（收录后）**
 
-本仓库已向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提交收录；合并后可直接在 DSHM 的插件市场公共目录搜索 **DeepSeek 对话**，无需自定义目录。该目录的收录规则要求仓库创建满 24 小时，因此新仓库的收录 PR 会等这个条件自动满足后再合并（收录进度见下方链接）。
+本仓库已向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提交收录（[PR #28492](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28492)）；合并后可直接在 DSHM 的插件市场公共目录搜索 **DeepSeek 对话**，无需自定义目录。该目录的收录规则要求仓库创建满 24 小时，因此新仓库的收录 PR 会等这个条件自动满足后再合并（合并前请使用方式 A）。
 
 **方式 C：在 DSHM 的插件安装入口粘贴 GitHub 源**
 

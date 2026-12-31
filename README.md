@@ -47,7 +47,7 @@ DSHM's plugin market is the bundled dshmarket. This is a general DSH plugin (it 
 
 **Option B — public catalog (after listing)**
 
-This repository is submitted to [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin), which feeds DSHM's public catalog. Once listed, search **DeepSeek 对话** directly with no custom catalog needed. That catalog requires repositories to be at least 24 hours old, so a fresh repository's listing PR clears the age gate automatically after that; see the repository's PR link for status.
+This repository is submitted to [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) ([PR #28492](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28492)), which feeds DSHM's public catalog. Once listed, search **DeepSeek 对话** directly with no custom catalog needed. That catalog requires repositories to be at least 24 hours old, so a fresh repository's listing PR clears the age gate automatically after that; use Option A until it is merged.
 
 **Option C — paste a GitHub spec** in DSHM's plugin install entry:
 
