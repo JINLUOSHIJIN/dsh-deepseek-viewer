@@ -25,7 +25,7 @@ A read-only workbench and four read-only agent tools for your [chat.deepseek.com
 
 ## Install
 
-Requires DSH `0.3.0-rc.4` (`engines.dsh: ^0.3.0-rc.4`). Pure ESM, no third-party runtime dependencies, no build step and no native module.
+Requires DSH `0.3.0-rc.4` or `0.4.0-rc.1` (`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`; both verified). Pure ESM, no third-party runtime dependencies, no build step and no native module.
 
 ### In the DSHM tablet app's plugin market
 
@@ -60,7 +60,7 @@ https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
 https://gcore.jsdelivr.net/gh/JINLUOSHIJIN/dsh-deepseek-viewer@main/index.json
 ```
 
-`index.json` passes DSH `0.3.0-rc.4`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.0.0`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
+`index.json` passes DSH `0.3.0-rc.4` and `0.4.0-rc.1`'s `parseMarketIndex` (`format: 1`, `dsh-deepseek-viewer@1.0.1`, pinned git commit). After saving, Discover should show the **DeepSeek 对话** card. Note: Discover installs through DSH's own plugin manager; if the install step fails on the DSHM tablet, use Option A — DSHM's supported install route is dshmarket's in-process install queue.
 
 **Option C — public catalog (after listing)**
 
@@ -75,7 +75,7 @@ github:JINLUOSHIJIN/dsh-deepseek-viewer
 **Option E — manual tarball** from [Releases](https://github.com/JINLUOSHIJIN/dsh-deepseek-viewer/releases):
 
 ```bash
-dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.0.tgz
+dsh plugin --profile web add ./dsh-deepseek-viewer-1.0.1.tgz
 ```
 
 ### Desktop DSH / other DSH hosts
@@ -90,7 +90,7 @@ or, from a local checkout of this repository:
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin has been verified with DSH 0.3.0-rc.4 Web profile on Windows (automated tests and local mock UI), but **not on a physical HarmonyOS/DSHM tablet**. Please report the DSH/DSHM version and error if installation fails there.
+Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin supports DSH `0.3.0-rc.4` (`^0.3.0-rc.4`) and DSH `0.4.0-rc.1` (`^0.4.0-rc.1`). Release 1.0.1 was verified against an isolated DSH 0.4.0-rc.1 Web profile on Windows: the bundle loads, the four tools/system-prompt context register, `/status`, `/list` and `/library` work, and the full sidebar workbench renders (pinned groups, reader, conclusion card). It is still **not tested on a physical HarmonyOS/DSHM tablet** (no device available); please report the DSHM version, DSH core version and error if installation fails there.
 
 ## Connect
 
@@ -148,12 +148,13 @@ The tools are registered on DSH's global tool registry and can be called by othe
 
 ## Tests & verification
 
-Verified on DSH `0.3.0-rc.4` (Windows / Web profile, Node 24):
+Verified on DSH `0.3.0-rc.4` and `0.4.0-rc.1` (Windows / Web profile, Node 24):
 
 - **24 Host tests pass**: `node --test --test-isolation=none test/*.test.mjs` — token parsing, normalization, HTTP/business error redaction, conclusion extraction, directory/read/search/preferences, routes/tools, category CRUD and migration, pin persistence/override and corrupt-file fallback.
 - Full local-mock UI walkthrough with synthetic data: connect, reader, Markdown tables/code, thinking, conclusion card and citation jumps, full-text search, settings, export, pinned group, create/assign/nest/rename/delete categories, local pin and category chips. The public screenshots come from this synthetic set.
+- **DSH 0.4.0-rc.1 compatibility test**: installed 0.4.0-rc.1 in an isolated DSH_HOME with the mock API. The old `^0.3.0-rc.4` engine was skipped by the host as incompatible; after widening to `^0.3.0-rc.4 || ^0.4.0-rc.1` the bundle loaded. Host: `/status` (env credential source), `/list` (4 mock chats, pinned first), `/library` (2 saved upstream pin snapshots) all worked. UI: the sidebar entry and full three-pane workbench (pinned/other groups, reader, conclusion card) rendered. **No runtime code changes were needed.**
 - Real `chat.deepseek.com` reads, business-error mapping and upstream pin sync were exercised during development; this public repository contains no real account data, tokens, chat titles or verification logs.
-- **Not verified / limits**: installation and interaction on a physical HarmonyOS / DSHM tablet; compatibility with other DSH versions; Aurabot end-to-end through QQ; a verbatim real-account full export check.
+- **Not verified / limits**: installation and interaction on a physical HarmonyOS / DSHM tablet; other DSH versions beyond the tested 0.3.0-rc.4 and 0.4.0-rc.1 (e.g. 0.4.0-rc.2 / 0.4.1) were not tested individually; Aurabot end-to-end through QQ; a verbatim real-account full export check.
 
 ## License
 
