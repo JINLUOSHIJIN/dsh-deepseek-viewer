@@ -3,6 +3,7 @@
       name: dsh-deepseek-viewer
       config:
         credentialRef: DEEPSEEK_WEB_TOKEN
+        allowAnonymous: true
         baseUrl: https://chat.deepseek.com
         pageSize: 100
         maxConversations: 100
