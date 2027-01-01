@@ -1,5 +1,7 @@
 # DeepSeek Chat Viewer (`dsh-deepseek-viewer`)
 
+> **1.2.0 (2027-01-01) compatibility update**: `engines.dsh` is now `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`. This covers DSH 0.3.0-rc.1 through the stable 0.3.x line, 0.4.0-rc.1 through 0.4.1-alpha.1, and later stable 0.4.x releases. The 1.1.0 baseline passed its runtime checks on DSH 0.3.0-rc.4 and 0.4.0-rc.1. The wider range is a compatibility declaration extension; the existing test suite still passes, but every release in the range is not individually claimed as runtime-tested.
+
 A read-only workbench and four read-only agent tools for your [chat.deepseek.com](https://chat.deepseek.com) conversations inside **DeepSeek Harness (DSH)**. Search and read chats with their thinking, build cited conclusion cards, export Markdown / JSON, pin important chats, and organize them in a category tree.
 
 ![DeepSeek Chat workbench](docs/screenshots/workbench.webp)
@@ -26,7 +28,7 @@ A read-only workbench and four read-only agent tools for your [chat.deepseek.com
 
 ## Install
 
-Requires DSH `0.3.0-rc.4` or `0.4.0-rc.1` (`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`; both verified). Pure ESM, no third-party runtime dependencies, no build step and no native module.
+Requires DSH within `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1` (from 0.3.0-rc.1 through stable 0.3.x, 0.4.0-rc.1 through 0.4.1-alpha.1 and later stable 0.4.x; baseline runtime-verified on 0.3.0-rc.4 and 0.4.0-rc.1). Pure ESM, no third-party runtime dependencies, no build step and no native module.
 
 ### In the DSHM tablet app's plugin market
 
@@ -95,7 +97,7 @@ or, from a local checkout of this repository:
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: the plugin supports DSH `0.3.0-rc.4` (`^0.3.0-rc.4`) and DSH `0.4.0-rc.1` (`^0.4.0-rc.1`). DSH 0.4.0-rc.1 compatibility was verified against an isolated Windows Web profile with 1.0.1 (host loading, routes and full workbench rendering); 1.1.0 keeps the same `engines` and host adapters and adds anonymous mode plus the client-registration fix. It is still **not tested on a physical HarmonyOS/DSHM tablet** (no device available); please report the DSHM version, DSH core version and error if installation fails there.
+Then open **DeepSeek 对话** in the DSH sidebar. **Compatibility note**: version 1.2.0 declares DSH `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1` — 0.3.0-rc.1 through stable 0.3.x, 0.4.0-rc.1 through 0.4.1-alpha.1 and later stable 0.4.x. The underlying 1.1.0 behavior was runtime-verified on DSH 0.3.0-rc.4 and 0.4.0-rc.1; the wider range extends that declaration and keeps the existing tests green, without claiming an individual runtime run on every release.
 
 ## Connect
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2027-01-01
+
+- Compatibility declaration expanded: `engines.dsh` is now `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`, covering DSH 0.3.0-rc.1 through stable 0.3.x, 0.4.0-rc.1 through 0.4.1-alpha.1, and later stable 0.4.x. No runtime behavior code changed in this release.
+- Existing unit tests pass; previous runtime verification records for the older tested versions remain below and are not rewritten.
+
+
 ## 1.1.0 — 2026-12-31
 
 - Added **anonymous mode** (`allowAnonymous`, default `true`): without a token the workbench can start and try the public web endpoints; requests omit the `Authorization` header. When the upstream requires login, the workbench keeps the anonymous state and shows the connect-token path. Set `allowAnonymous: false` to require a token again.

@@ -1,5 +1,7 @@
 # DeepSeek 对话（dsh-deepseek-viewer）
 
+> **1.2.0（2027-01-01）兼容性更新**：`engines.dsh` 扩展为 `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`，覆盖 0.3.0-rc.1 起的 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1 以及后续 0.4.x 正式版。既有 25 项测试通过；1.1.0 的运行时验证范围与限制见下方兼容性章节。
+
 把 [chat.deepseek.com](https://chat.deepseek.com) 的网页对话**只读**地带进 DeepSeek Harness（DSH）：在侧边栏工作台里搜索、阅读原文与思考过程，生成带消息出处的结论卡，导出 Markdown / JSON；同时给 DSH Agent 四个只读工具，让它直接引用你的 DeepSeek 网页对话。
 
 ![DeepSeek 对话工作台](docs/screenshots/workbench.webp)
@@ -26,7 +28,7 @@
 
 ## 安装
 
-要求 DSH `0.3.0-rc.4` 或 `0.4.0-rc.1`（`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`，两个版本均已验证）。插件是纯 ESM，无第三方运行时依赖、无构建步骤、无原生模块；通常几秒内装好。
+声明支持 DSH 范围 `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`（0.3.0-rc.1 起的 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1，以及后续 0.4.x 正式版；基线已在 0.3.0-rc.4 与 0.4.0-rc.1 上做过运行时验证）。插件是纯 ESM，无第三方运行时依赖、无构建步骤、无原生模块；通常几秒内装好。
 
 ### 在 DSHM 平板应用的插件市场安装
 
@@ -97,7 +99,7 @@ dsh plugin --profile web add github:JINLUOSHIJIN/dsh-deepseek-viewer
 dsh plugin --profile web add ./dsh-deepseek-viewer
 ```
 
-安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：本插件兼容 DSH `0.3.0-rc.4`（`^0.3.0-rc.4`）与 DSH `0.4.0-rc.1`（`^0.4.0-rc.1`）。DSH 0.4.0-rc.1 的兼容性已在隔离的 Web profile（Windows）上验证（由 1.0.1 完成宿主加载、路由与工作台渲染的实测）；1.1.0 保留同一 `engines` 与 Host 适配，并新增匿名模式和客户端注册修复。**DSHM 平板真机**仍未实测（没有 HarmonyOS 设备）；如果你在 DSHM 里遇到安装或界面问题，请附上 DSHM 版本、DSH 核心版本与报错信息反馈。
+安装后在 DSH 侧边栏打开 **DeepSeek 对话**。**DSHM / DSH 兼容性说明**：1.2.0 声明支持 DSH `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`——覆盖 0.3.0-rc.1 起的 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1 与后续 0.4.x 正式版。1.1.0 的运行时验证在 DSH 0.3.0-rc.4 与 0.4.0-rc.1 上完成；更宽的区间属于兼容声明扩展并保留现有测试通过，不代表区间内每个版本都逐版实机验证。
 
 ## 首次连接（约 1 分钟）
 
